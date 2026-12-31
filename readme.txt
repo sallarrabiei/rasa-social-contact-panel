@@ -2,9 +2,9 @@
 Contributors: wplabtech
 Tags: social, contact, whatsapp, floating button, popup
 Requires at least: 5.6
-Tested up to: 6.9
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,6 +23,8 @@ The plugin is built for small businesses, agencies, portfolios, and service webs
 * Editable floating button text and optional side text.
 * Optional rich text popup description.
 * WhatsApp prefilled message support.
+* Polylang support: translate the button text, popup title and description, and each platform's label, description, and WhatsApp message from Languages > Translations.
+* Official-style brand icons for every social platform.
 * 1, 2, or 3 column popup grid layout.
 * Per-platform labels, descriptions, sort order, and new-tab behavior.
 * Responsive layout with optional full-width popup on mobile.
@@ -62,11 +64,24 @@ Yes. Expand WhatsApp in the Platforms tab and fill in the Prefilled Message fiel
 
 Yes. Branding is disabled by default. If you want to show it, enable Show Branding on the General tab.
 
+= Does it work with Polylang? =
+
+Yes. With Polylang active, go to Languages > Translations, pick the group "RASA - Social Contact Panel", and translate the strings for each language. Save your plugin settings first so the strings appear.
+
 = Does the plugin track users? =
 
 No. The plugin does not collect analytics, send tracking data, or contact external servers on its own.
 
+== Contributing ==
+
+Contributions are welcome. Report bugs, suggest features, or send a pull request on GitHub:
+https://github.com/sallarrabiei/rasa-social-contact-panel
+
 == Changelog ==
+
+= 1.1.0 =
+* Added Polylang compatibility. Button text, side text, popup title/description, platform labels/descriptions, and WhatsApp messages can be translated per language.
+* Replaced generic placeholder icons with proper brand icons for all 16 social platforms.
 
 = 1.0.2 =
 * Updated plugin package naming and metadata.
@@ -84,6 +99,9 @@ No. The plugin does not collect analytics, send tracking data, or contact extern
 * Added export/import settings tools.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Adds Polylang support and new brand icons. Settings are preserved.
 
 = 1.0.1 =
 Repository compliance update.

@@ -17,7 +17,7 @@ class RASASCP_Frontend {
 		'linkedin'  => '#0a66c2',
 		'tiktok'    => '#010101',
 		'youtube'   => '#ff0000',
-		'snapchat'  => '#fffc00',
+		'snapchat'  => '#f7c600',
 		'pinterest' => '#e60023',
 		'discord'   => '#5865f2',
 		'skype'     => '#00aff0',
@@ -37,6 +37,52 @@ class RASASCP_Frontend {
 	public function register_hooks() {
 		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_assets' ] );
 		add_action( 'wp_footer', [ $this, 'render_panel' ], 100 );
+		add_action( 'init', [ $this, 'register_translatable_strings' ] );
+	}
+
+	/**
+	 * Register user-editable strings with Polylang (Languages > Translations).
+	 * Does nothing when Polylang is not active.
+	 */
+	public function register_translatable_strings() {
+		if ( ! function_exists( 'pll_register_string' ) ) {
+			return;
+		}
+
+		$group = 'RASA - Social Contact Panel';
+		$o     = $this->options;
+
+		$strings = [
+			[ 'button_text', $o['button_text'], false ],
+			[ 'button_side_text', $o['button_side_text'], false ],
+			[ 'popup_title', $o['popup_title'], false ],
+			[ 'popup_description', $o['popup_description'], true ],
+		];
+
+		foreach ( (array) ( $o['platforms'] ?? [] ) as $id => $platform ) {
+			$strings[] = [ $id . '_label', $platform['label'] ?? '', false ];
+			$strings[] = [ $id . '_description', $platform['description'] ?? '', false ];
+			$strings[] = [ $id . '_message', $platform['message'] ?? '', true ];
+		}
+
+		foreach ( $strings as $item ) {
+			if ( '' !== trim( (string) $item[1] ) ) {
+				pll_register_string( $item[0], (string) $item[1], $group, $item[2] );
+			}
+		}
+	}
+
+	/**
+	 * Return the Polylang translation of a saved string (or the original).
+	 */
+	private static function translate( $string ) {
+		$string = (string) $string;
+
+		if ( '' === $string || ! function_exists( 'pll__' ) ) {
+			return $string;
+		}
+
+		return pll__( $string );
 	}
 
 	public function enqueue_assets() {
@@ -67,8 +113,8 @@ class RASASCP_Frontend {
 			return;
 		}
 
-		$options      = $this->options;
-		$platforms    = $this->get_enabled_platforms();
+		$options      = $this->get_translated_options();
+		$platforms    = $this->get_enabled_platforms( $options );
 		$anim_class   = 'rasascp-panel--anim-' . sanitize_html_class( $options['animation_style'] );
 		$shadow_class = ! empty( $options['popup_box_shadow'] ) ? 'rasascp-panel--shadow' : '';
 		$mobile_fw    = ! empty( $options['mobile_full_width'] ) ? '1' : '0';
@@ -314,8 +360,24 @@ class RASASCP_Frontend {
 		return $output;
 	}
 
-	private function get_enabled_platforms() {
-		$platforms = $this->options['platforms'] ?? [];
+	private function get_translated_options() {
+		$options = $this->options;
+
+		foreach ( [ 'button_text', 'button_side_text', 'popup_title', 'popup_description' ] as $key ) {
+			$options[ $key ] = self::translate( $options[ $key ] ?? '' );
+		}
+
+		foreach ( (array) ( $options['platforms'] ?? [] ) as $id => $platform ) {
+			foreach ( [ 'label', 'description', 'message' ] as $key ) {
+				$options['platforms'][ $id ][ $key ] = self::translate( $platform[ $key ] ?? '' );
+			}
+		}
+
+		return $options;
+	}
+
+	private function get_enabled_platforms( array $options ) {
+		$platforms = $options['platforms'] ?? [];
 		$enabled   = array_filter(
 			$platforms,
 			function ( $platform ) {
@@ -341,6 +403,12 @@ class RASASCP_Frontend {
 		$mail = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--rasascp-card-icon)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>';
 		$sms = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--rasascp-card-icon)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="9" x2="15" y1="10" y2="10"/><line x1="12" x2="12" y1="7" y2="13"/></svg>';
 
+		$brand_paths = self::get_brand_paths();
+
+		if ( isset( $brand_paths[ $id ] ) ) {
+			return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="' . esc_attr( $brand_paths[ $id ] ) . '"/></svg>';
+		}
+
 		$map = [
 			'chat'      => $chat,
 			'close'     => $close,
@@ -348,24 +416,18 @@ class RASASCP_Frontend {
 			'phone'     => $phone,
 			'sms'       => $sms,
 			'website'   => $globe,
-			'facebook'  => $globe,
-			'instagram' => $globe,
-			'linkedin'  => $globe,
-			'twitter'   => $globe,
-			'whatsapp'  => $chat,
-			'telegram'  => $chat,
-			'messenger' => $chat,
-			'tiktok'    => $globe,
-			'youtube'   => $globe,
-			'snapchat'  => $globe,
-			'pinterest' => $globe,
-			'discord'   => $chat,
-			'skype'     => $phone,
-			'viber'     => $phone,
-			'line'      => $chat,
-			'wechat'    => $chat,
 		];
 
 		return $map[ $id ] ?? $globe;
+	}
+
+	private static function get_brand_paths() {
+		static $paths = null;
+
+		if ( null === $paths ) {
+			$paths = require RASASCP_DIR . 'includes/brand-icons.php';
+		}
+
+		return $paths;
 	}
 }

@@ -15,6 +15,8 @@ A lightweight, production-ready WordPress plugin that adds a floating social con
 - **Performance** — assets only load when the plugin is enabled; single DB option read per request.
 - **Secure** — nonce verification, capability checks, full input sanitization and output escaping.
 - **Export / Import** settings as JSON.
+- **Polylang support** — translate button text, popup title/description, platform labels, descriptions and WhatsApp messages under *Languages → Translations*.
+- **Brand icons** — proper logos for all 16 social platforms (Simple Icons, CC0).
 
 ---
 
@@ -23,14 +25,14 @@ A lightweight, production-ready WordPress plugin that adds a floating social con
 ### Via WordPress admin
 
 1. Download or clone this repository.
-2. Zip the `smart-social-contact-panel/` folder.
+2. Zip the `rasa-social-contact-panel/` folder.
 3. In your WordPress admin go to **Plugins → Add New → Upload Plugin**.
 4. Upload the zip file and click **Install Now**.
 5. Click **Activate Plugin**.
 
 ### Via FTP / cPanel
 
-1. Upload the `smart-social-contact-panel/` folder to `/wp-content/plugins/`.
+1. Upload the `rasa-social-contact-panel/` folder to `/wp-content/plugins/`.
 2. In your WordPress admin go to **Plugins** and activate **Smart Social Contact Panel**.
 
 ---
@@ -116,12 +118,13 @@ WhatsApp also includes an optional **Prefilled Message** field. When set, visito
 ## File Structure
 
 ```
-smart-social-contact-panel/
-├── smart-social-contact-panel.php   Main plugin file, bootstrap class
+rasa-social-contact-panel/
+├── rasa-social-contact-panel.php   Main plugin file, bootstrap class
 ├── includes/
 │   ├── helpers.php                  Static sanitization & URL-building utilities
 │   ├── admin-settings.php           Admin menu, settings page, save handler
-│   └── frontend-render.php          Frontend HTML output, inline SVG icons
+│   ├── frontend-render.php          Frontend HTML output, Polylang string handling
+│   └── brand-icons.php              Brand icon SVG paths
 ├── assets/
 │   ├── css/
 │   │   ├── frontend.css             Frontend styles (BEM + CSS custom properties)
@@ -193,6 +196,10 @@ A: The panel uses `z-index: 99999`. If another element on your theme uses a high
 
 ## Changelog
 
+### 1.1.0
+- Polylang compatibility: translatable strings registered under the "RASA - Social Contact Panel" group.
+- New brand icons for all social platforms.
+
 ### 1.0.0 — Initial Release
 - 20 social/contact platforms with full URL building.
 - 4-tab admin settings page.
@@ -200,6 +207,12 @@ A: The panel uses `z-index: 99999`. If another element on your theme uses a high
 - Vanilla JS panel with focus trap and keyboard accessibility.
 - JSON export/import.
 - Responsive design with configurable mobile columns.
+
+---
+
+## Contributing
+
+Contributions are welcome. [Report a bug or suggest a feature](https://github.com/sallarrabiei/rasa-social-contact-panel/issues), or send a pull request.
 
 ---
 

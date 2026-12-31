@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       RASA - Social Contact Panel
  * Description:       A floating social contact button with a configurable popup panel supporting 20 platforms. Lightweight, fast, and fully customizable from the WordPress admin.
- * Version:           1.0.2
+ * Version:           1.1.0
  * Requires at least: 5.6
  * Requires PHP:      7.4
  * Author:            WPLabTech
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'RASASCP_VERSION', '1.0.2' );
+define( 'RASASCP_VERSION', '1.1.0' );
 define( 'RASASCP_FILE', __FILE__ );
 define( 'RASASCP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'RASASCP_URL', plugin_dir_url( __FILE__ ) );
